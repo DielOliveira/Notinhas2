@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16202a">
+  <title>Notinhas 2.0</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-live="polite">
+    <header class="top-panel">
+      <div class="brand">
+        <span class="brand-mark">♪</span>
+        <div>
+          <h1>Notinhas 2.0</h1>
+          <p id="spoken-note">Toque em começar</p>
+        </div>
+      </div>
+
+      <section class="progress-panel" aria-label="Progresso do jogo">
+        <div class="phase-track" id="phase-track"></div>
+        <div class="note-track" id="note-track" aria-label="Progresso da fase"></div>
+        <button id="install-button" class="install-button" type="button" hidden>Instalar</button>
+      </section>
+    </header>
+
+    <section class="game-panel">
+      <div class="staff-card waiting" id="staff-card">
+        <img id="mission-image" class="mission-image" src="assets/story/scenes/intro-mission.png" alt="Missão: destruir o castelo do bruxo" hidden>
+        <div id="staff" class="staff" aria-label="Pauta musical"></div>
+        <button id="repeat-note-button" class="repeat-note-button" type="button" aria-label="Ouvir nota novamente" title="Ouvir nota novamente" hidden>♪</button>
+        <div class="timer-shell" aria-label="Tempo restante">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+        <button id="play-button" class="play-button" type="button" aria-label="Começar" title="Começar">
+          <span class="play-icon" aria-hidden="true">♪</span>
+          <span class="play-text">Começar</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="story-panel" id="story-panel" hidden>
+      <div class="weapon-panel" id="weapon-panel" aria-label="Escolha uma arma">
+        <button class="weapon-button" type="button" data-weapon="ice">
+          <img src="assets/story/weapons/ice-missile.png" alt="">
+          <span>Míssil de Gelo</span>
+        </button>
+        <button class="weapon-button" type="button" data-weapon="lava">
+          <img src="assets/story/weapons/lava-missile.png" alt="">
+          <span>Míssil de Lava</span>
+        </button>
+      </div>
+
+      <div class="story-scene">
+        <img id="story-castle" class="story-castle" src="assets/story/castle/base.png" alt="Castelo do bruxo">
+        <img id="story-projectile" class="story-projectile" alt="">
+        <img id="story-wizard" class="story-wizard" src="assets/story/characters/wizard-running.png" alt="Bruxo fugindo" hidden>
+      </div>
+
+      <button id="story-continue" class="story-continue" type="button" hidden>
+        <span>→</span>
+        <strong>Continuar</strong>
+      </button>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
